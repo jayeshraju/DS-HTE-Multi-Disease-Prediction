@@ -1,5 +1,6 @@
-PYTHON ?= venv/Scripts/python.exe
-PYTEST ?= venv/Scripts/pytest.exe
+# Override PYTHON when using a virtual environment, e.g. make test PYTHON=.venv/bin/python
+PYTHON ?= python
+PYTEST ?= $(PYTHON) -m pytest
 PROFILE ?= paper
 
 .PHONY: setup data audit smoke test run tables figures explain all clean clean-results export-ui ui ui-build ui-test image-bench verify-phase1
