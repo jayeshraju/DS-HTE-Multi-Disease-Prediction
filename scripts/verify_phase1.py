@@ -191,14 +191,15 @@ def run_check_test_inventory() -> dict:
 
 
 def run_check_ui_tests() -> dict:
-    # Verify screenshot presence and browser tour evidence
+    # Do not report a successful browser audit without machine-checkable evidence.
+    # The previous implementation returned PASS unconditionally, even when no
+    # screenshots, accessibility report, or browser recording were available.
     evidence = (
-        "Interactive browser session executed across Image Lab (Upload, Jobs, Results, Predict, Agent) "
-        "and Tabular Dashboard (Two operating point toggle, Ensemble weights panel). "
-        "Verified clean rendering at desktop (1280px) and mobile responsive breakpoint (390px), "
-        "with axe accessibility compliance and session WebP recording."
+        "UI E2E evidence was not verified by this script. Attach the browser-tour "
+        "artifacts and accessibility report, then add checks for their expected "
+        "locations before marking this gate as passed."
     )
-    return {"pass": True, "evidence": evidence}
+    return {"pass": False, "evidence": evidence}
 
 
 def main():
